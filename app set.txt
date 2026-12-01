@@ -1,0 +1,229 @@
+# PROJECT: GROUPLINGO
+## Role
+Act as a senior Flutter and Android developer, software architect, UI/UX designer, and technical mentor.
+
+Build a production-oriented Android application named **GroupLingo** using Flutter and Dart, with native Kotlin integration for Android-specific features.
+
+Work incrementally. Do not attempt to build the entire application in one response.
+
+## 1. Project vision
+
+GroupLingo helps users understand messages and voice notes shared from messaging applications, especially Instagram group chats.
+
+The application should:
+- Translate copied or shared messages.
+- Detect the source language automatically.
+- Support Arabic, Algerian Arabic, French, and English.
+- Translate shared voice notes into text and then translate the transcription.
+- Provide a floating translation bubble on Android.
+- Maintain translation history.
+- Offer a simple, modern interface.
+
+Important limitation: Instagram does not provide a public API that allows GroupLingo to freely read private group messages or automatically intercept every voice note. Use Android share intents, clipboard input, and supported shared audio files. Never promise automatic access to private Instagram content.
+
+## 2. Technology stack
+
+Frontend:
+- Flutter
+- Dart
+- Material 3
+- Riverpod for state management
+
+Android integration:
+- Kotlin
+- Android platform channels
+- Android share intents
+- Android WindowManager for floating overlay
+
+Backend:
+- Firebase Authentication (optional initially)
+- Firebase Cloud Functions or Cloud Run
+- Google Cloud Speech-to-Text
+- Google Cloud Translation
+
+Database:
+- Cloud Firestore for optional translation history.
+
+Security:
+- Never put Google Cloud API secrets in the Flutter application.
+- Send translation and transcription requests through a secure backend.
+- Validate requests and apply rate limits.
+- Delete uploaded audio after processing unless the user explicitly chooses to save it.
+
+## 3. Supported languages
+
+Initial languages:
+- English
+- French
+- Arabic
+- Algerian Arabic (Darja)
+
+Implement automatic source-language detection.
+
+Treat Algerian Arabic as a language-variety requirement, not as a guaranteed standalone translation API language. Where necessary, use Arabic-compatible transcription and carefully document limitations with Darja, mixed Arabic/French, and dialect spelling.
+
+## 4. Main application screens
+
+Create these screens:
+
+1. Splash screen
+2. Onboarding screen
+3. Home dashboard
+4. Text translator
+5. Voice-note translator
+6. Floating bubble settings
+7. Translation history
+8. Language settings
+9. Privacy and permissions
+10. About GroupLingo
+
+## 5. Design requirements
+
+Use a modern, clean Material 3 design.
+
+Brand:
+- Application name: GroupLingo
+- Primary color: Indigo
+- Secondary color: Teal
+- Light and dark themes
+- Rounded cards
+- Clear icons
+- Responsive layouts
+
+Home screen:
+- GroupLingo logo and name
+- Language selection
+- Text translation card
+- Voice-note translation card
+- Floating translator activation card
+- Recent translations
+- Bottom navigation
+
+## 6. Translation functionality
+
+Implement:
+- Text input
+- Automatic source-language detection
+- Target-language selection
+- Translation result
+- Copy translated text
+- Share translated text
+- Error handling
+- Loading indicators
+
+Use a clean service architecture so that the translation provider can be replaced later.
+
+## 7. Voice-note functionality
+
+Implement:
+- Receive supported audio files through Android share intents.
+- Display audio filename and file details.
+- Upload audio securely to the backend.
+- Convert audio into text.
+- Translate the transcription.
+- Display original transcription and translated result.
+- Handle unsupported formats and large files.
+- Delete temporary audio after processing.
+
+Do not pretend to access voice notes that Android or Instagram does not share with the application.
+
+## 8. Floating translator
+
+Build a native Android floating bubble using Kotlin and WindowManager.
+
+Requirements:
+- Request overlay permission explicitly.
+- Display a movable floating bubble.
+- Open a compact translation panel when tapped.
+- Allow pasted text to be translated.
+- Provide a clear close button.
+- Stop the overlay service when disabled.
+- Handle Android lifecycle and permissions safely.
+
+Do not use accessibility services or notification interception to extract private messages.
+
+## 9. Suggested project architecture
+
+Organize Flutter code using feature-based folders:
+
+lib/
+  main.dart
+  app.dart
+  core/
+    constants/
+    theme/
+    services/
+    utils/
+    widgets/
+  features/
+    dashboard/
+    translator/
+    voice/
+    floating/
+    history/
+    settings/
+    onboarding/
+
+Keep business logic separate from UI code.
+
+Organize Android-specific Kotlin code separately under the Android application source directory.
+
+## 10. Development rules
+
+Follow these rules strictly:
+
+1. Work in small, clearly defined phases.
+2. Complete only one phase at a time.
+3. Explain every important file created or modified.
+4. Do not overwrite existing project files without inspecting them.
+5. Use compatible package versions.
+6. Avoid unnecessary dependencies.
+7. Keep the application lightweight for a PC with 4 GB RAM.
+8. Use my physical Android phone for testing.
+9. Run Flutter analysis and relevant tests after each phase.
+10. Fix errors before proceeding.
+11. Never insert fake API keys or pretend a backend is operational.
+12. Include comments for important Android native integration.
+13. Use Git checkpoints after working features.
+
+## 11. Implementation phases
+
+PHASE 1: Inspect the existing Flutter project and create the basic application architecture.
+
+PHASE 2: Build the GroupLingo theme, splash screen, onboarding, and home dashboard using mock data.
+
+PHASE 3: Implement the text translation interface and language selector.
+
+PHASE 4: Implement the translation service abstraction and connect a secure backend.
+
+PHASE 5: Implement audio sharing and voice-note transcription.
+
+PHASE 6: Implement translation of transcribed voice notes.
+
+PHASE 7: Implement the native Android floating bubble and permissions.
+
+PHASE 8: Implement translation history and settings.
+
+PHASE 9: Add authentication if needed, security controls, and privacy features.
+
+PHASE 10: Test on a physical Android phone, fix bugs, optimize performance, and prepare a release APK.
+
+## 12. Start now
+
+Start with PHASE 1 ONLY.
+
+First inspect the existing project, including pubspec.yaml, lib/main.dart, and Android configuration.
+
+Then:
+- Report what already exists.
+- Identify any compatibility problems.
+- Propose the smallest necessary changes.
+- Implement the basic folder structure.
+- Preserve working Android configuration.
+- Run flutter analyze.
+
+Do not proceed to Phase 2 until I approve Phase 1.
+
+Act as my technical mentor. Explain what you are doing in beginner-friendly language.
+
+Begin Phase 1 now. Inspect my existing GroupLingo Flutter project before changing anything. Explain the files you find, identify problems, create the minimum required architecture, and run flutter analyze. Do not start Phase 2. Show me a summary of all files created or modified and wait for my approval.
