@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "350461966402",
+    "project_id": "grouplingo-8d73f",
+    "storage_bucket": "grouplingo-8d73f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:350461966402:android:1ed8838b9a1050726755db",
+        "android_client_info": {
+          "package_name": "com.xulicom.grouplingo"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAhRA9JWK0Nwl4Q8pxIvC-TbKGo_k21zgo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

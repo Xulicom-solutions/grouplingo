@@ -28,12 +28,15 @@ environment:
 # the latest version available on pub.dev. To see which dependencies have newer
 # versions available, run `flutter pub outdated`.
 dependencies:
+  firebase_core: ^5.2.0
   flutter:
     sdk: flutter
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
   flutter_riverpod: ^3.5.0
+  http: ^1.6.0
   material_ui: ^1.12.0
+  share_plus: ^13.3.1
 
 dev_dependencies:
   flutter_test:

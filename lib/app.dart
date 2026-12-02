@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'features/translator/text_translator_screen.dart';
+
 class GroupLingoApp extends StatelessWidget {
   const GroupLingoApp({super.key});
 
@@ -8,11 +10,7 @@ class GroupLingoApp extends StatelessWidget {
     return MaterialApp(
       title: 'GroupLingo',
       debugShowCheckedModeBanner: false,
-      home: const Scaffold(
-        body: Center(
-          child: Text('GroupLingo'),
-        ),
-      ),
+      home: const TextTranslatorScreen(),
     );
   }
 }

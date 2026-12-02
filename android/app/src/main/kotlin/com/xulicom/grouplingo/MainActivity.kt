@@ -1,4 +1,4 @@
-package com.example.grouplingo
+package com.xulicom.grouplingo
 
 import io.flutter.embedding.android.FlutterActivity
 
