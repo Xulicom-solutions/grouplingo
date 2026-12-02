@@ -52,14 +52,48 @@ class BackendTranslationService implements TranslationService {
           )
           .timeout(const Duration(seconds: 30));
 
-      final decoded = jsonDecode(response.body);
+      final isSuccess = response.statusCode >= 200 && response.statusCode < 300;
+      final contentType = response.headers['content-type'] ?? 'unknown';
+      final isJsonResponse =
+          contentType.contains('application/json') ||
+          contentType.contains('+json');
+
+      if (!isSuccess && !isJsonResponse) {
+        throw TranslationException(
+          'The translation backend returned HTTP ${response.statusCode} '
+          'with a non-JSON response ($contentType). Check that '
+          'TRANSLATION_API_URL points to your deployed Vercel '
+          '/api/translate endpoint.',
+        );
+      }
+
+      Object? decoded;
+      try {
+        decoded = jsonDecode(response.body);
+      } on FormatException {
+        if (!isSuccess) {
+          throw TranslationException(
+            'The translation backend returned HTTP ${response.statusCode} '
+            'with a non-JSON response. Check that TRANSLATION_API_URL points '
+            'to your deployed Vercel /api/translate endpoint.',
+          );
+        }
+        throw TranslationException(
+          'The translation endpoint returned HTTP ${response.statusCode} '
+          'but not JSON ($contentType). Vercel may be serving a web page '
+          'instead of the function. Set TRANSLATION_API_URL to the full '
+          'deployed URL ending in /api/translate and confirm that '
+          'api/translate.js is deployed.',
+        );
+      }
+
       if (decoded is! Map<String, dynamic>) {
         throw const TranslationException(
           'The translation service returned an invalid response.',
         );
       }
 
-      if (response.statusCode < 200 || response.statusCode >= 300) {
+      if (!isSuccess) {
         final serverMessage =
             decoded['message']?.toString() ?? 'The translation request failed.';
         throw TranslationException(serverMessage);

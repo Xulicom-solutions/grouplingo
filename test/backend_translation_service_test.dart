@@ -70,4 +70,76 @@ void main() {
       ),
     );
   });
+
+  test('explains non-JSON Vercel error responses', () async {
+    final service = BackendTranslationService(
+      endpoint: 'https://api.example.com/api/translate',
+      client: MockClient(
+        (_) async => http.Response(
+          '<html>Not found</html>',
+          404,
+          headers: {'content-type': 'text/html; charset=utf-8'},
+        ),
+      ),
+    );
+
+    await expectLater(
+      service.translate(
+        const TranslationRequest(
+          text: 'Bonjour',
+          sourceLanguage: 'auto',
+          targetLanguage: 'en',
+        ),
+      ),
+      throwsA(
+        isA<TranslationException>()
+            .having(
+              (error) => error.message,
+              'contains HTTP status',
+              contains('HTTP 404'),
+            )
+            .having(
+              (error) => error.message,
+              'points to API route',
+              contains('/api/translate'),
+            ),
+      ),
+    );
+  });
+
+  test('explains when a successful response is not JSON', () async {
+    final service = BackendTranslationService(
+      endpoint: 'https://api.example.com/',
+      client: MockClient(
+        (_) async => http.Response(
+          '<html>Vercel page</html>',
+          200,
+          headers: {'content-type': 'text/html; charset=utf-8'},
+        ),
+      ),
+    );
+
+    await expectLater(
+      service.translate(
+        const TranslationRequest(
+          text: 'Bonjour',
+          sourceLanguage: 'auto',
+          targetLanguage: 'en',
+        ),
+      ),
+      throwsA(
+        isA<TranslationException>()
+            .having(
+              (error) => error.message,
+              'identifies HTML content',
+              contains('text/html'),
+            )
+            .having(
+              (error) => error.message,
+              'suggests function route',
+              contains('/api/translate'),
+            ),
+      ),
+    );
+  });
 }
